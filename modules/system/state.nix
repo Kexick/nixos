@@ -1,6 +1,6 @@
 {pkgs, ...}: {
   # Set your time zone.
-  time.timeZone = "Asia/Omsk";
+  time.timeZone = "Europe/Kyiv";
 
   i18n.defaultLocale = "ru_RU.UTF-8";
   console = {
@@ -9,5 +9,5 @@
     packages = [pkgs.terminus_font];
   };
 
-  system.stateVersion = "25.05"; # Did you read the comment?
+  system.stateVersion = "25.05"; # Did you read the comment? -No
 }

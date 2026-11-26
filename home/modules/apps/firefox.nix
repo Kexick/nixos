@@ -33,7 +33,7 @@
         "extensions.pocket.enabled" = false;
         "font.name.serif.x-cyrillic" = "DejaVu Sans";
         "font.size.variable.x-cyrillic" = 18;
-        "layers.acceleration.force-enabled" = true;
+        "layers.acceleration.force-enabled" = false;
         "layout.css.devPixelsPerPx" = "1.2";
         "media.eme.enabled" = true;
         "media.videocontrols.picture-in-picture.enable-when-switching-tabs.enabled" = true;
@@ -59,7 +59,7 @@
       DisableTelemetry = true;
       DefaultDownloadDirectory = "\${home}/Downloads";
       DontCheckDefaultBrowser = true;
-      HardwareAcceleration = true;
+      HardwareAcceleration = false;
       OfferToSaveLogins = false;
       ExtensionSettings = let
         moz = short: "https://addons.mozilla.org/firefox/downloads/latest/${short}/latest.xpi";
