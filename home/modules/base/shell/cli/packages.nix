@@ -6,7 +6,6 @@
     ripgrep
     calc
     atool
-    btop-cuda
     python313Packages.nvidia-ml-py
     fastfetch
     cava

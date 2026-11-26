@@ -1,6 +1,6 @@
 {pkgs, ...}: {
   # Set your time zone.
-  time.timeZone = "Europe/Kyiv";
+  time.timeZone = "Europe/Stockholm";
 
   i18n.defaultLocale = "ru_RU.UTF-8";
   console = {
