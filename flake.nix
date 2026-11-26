@@ -9,11 +9,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nvf = {
-      url = "github:notashelf/nvf";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     hyprland = {
       url = "github:hyprwm/Hyprland/tags/v0.57.2";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -46,7 +41,6 @@
   outputs = inputs @ {
     home-manager,
     nixpkgs,
-    nvf,
     sops-nix,
     ...
   }: let
@@ -80,7 +74,6 @@
       extraSpecialArgs = {inherit inputs;};
       modules = [
         ./home/home.nix
-        nvf.homeManagerModules.default
       ];
     };
   };
