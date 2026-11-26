@@ -4,35 +4,28 @@
   config,
   lib,
   ...
-}: {
+}: let
+  evangelion = pkgs.fetchFromGitHub {
+    owner = "Aleph1-9012";
+    repo = "Evangelion";
+    hash = "sha256-+HmGT+4WBjx7qUpzGrHzKsYp2QppE1QAULZQ1Ose1p8=";
+    rev = "d6af3266f8e2b9759a180101939d8a2130baef7e";
+  };
+in {
   boot.loader = {
     systemd-boot.enable = false;
     efi.canTouchEfiVariables = true;
     efi.efiSysMountPoint = "/boot";
     timeout = 3;
     grub = {
+      splashImage = null;
+      backgroundColor = "#000000";
       enable = true;
       device = "nodev";
-      gfxmodeEfi = "auto";
+      gfxmodeEfi = "2560x1440";
       efiSupport = true;
       useOSProber = true;
-      minegrub-world-sel = {
-        enable = true;
-
-        customIcons = with config.system; [
-          {
-            inherit name;
-
-            lineTop = with nixos;
-              distroName + " " + codeName + " (" + version + ")";
-
-            lineBottom =
-              "Survival Mode, No Cheats, Version: " + nixos.release;
-
-            imgName = "nixos";
-          }
-        ];
-      };
+      theme = evangelion + "/themes/ramiel/1440p";
     };
   };
 

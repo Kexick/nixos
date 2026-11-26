@@ -14,11 +14,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    minegrub-world-sel-theme = {
-      url = "github:Lxtharia/minegrub-world-sel-theme";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     hyprland = {
       url = "github:hyprwm/Hyprland/tags/v0.57.2";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -64,8 +59,6 @@
 
         modules = [
           ./hosts/${name}
-          inputs.minegrub-world-sel-theme.nixosModules.default
-          # hyprland.nixosModules.default
           sops-nix.nixosModules.sops
           {networking.hostName = name;}
         ];
