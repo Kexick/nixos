@@ -1,11 +1,12 @@
 {
   services.hypridle = {
     enable = true;
+    systemdTarget = "hyprland-session.target";
     settings = {
       general = {
+        lock_cmd = "qs ipc call session lock";
         before_sleep_cmd = "loginctl lock-session";
-        after_sleep_cmd = "hyprctl dispatch dpms on";
-        lock_cmd = "pidof hyprlock || hyprlock";
+        after_sleep_cmd = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\"}) '";
       };
       listener = [
         {
@@ -14,12 +15,12 @@
         }
         {
           timeout = 600;
-          on-timeout = "hyprctl dispatch dpms off";
-          on-resume = "hyprctl dispatch dpms on";
+          on-timeout = "hyprctl dispatch 'hl.dsp.dpms({ action = \"off\"}) '";
+          on-resume = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\"}) '";
         }
         {
           timeout = 1200;
-          on-timeout = "systemctl suspend";
+          on-timeout = "systemctl suspend --check-inhibitors=yes";
         }
       ];
     };
