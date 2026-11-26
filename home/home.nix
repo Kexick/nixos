@@ -3,6 +3,8 @@
     username = "kexick";
     homeDirectory = "/home/kexick";
     stateVersion = "25.05";
+    backupFileExtension = "bkp";
+    overwriteBackup = true;
   };
   news.display = "silent";
 
