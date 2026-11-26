@@ -33,7 +33,7 @@
       inputs.hyprland.follows = "hyprland";
     };
 
-   yazi-plugins = {
+    yazi-plugins = {
       url = "github:Kexick/yazi-plugins";
       flake = false;
     };
