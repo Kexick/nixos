@@ -12,5 +12,6 @@
     ./modules/dev/default.nix
     ./modules/desktop/default.nix
     ./modules/gaming/packages.nix
+    ./modules/services/default.nix
   ];
 }
