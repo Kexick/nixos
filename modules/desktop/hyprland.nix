@@ -18,21 +18,16 @@ in {
       GLOVIEW = "${gloview}/lib/libgloview.so";
     };
     systemPackages = with pkgs; [
-      # hyprlandPlugins.hyprspace
       hyprcursor
       hyprpicker
       hyprshutdown
       hyprpolkitagent
-      # hyprls
-      hyprlock
-      hyprpaper
       hyprshot
       mpvpaper
       awww
       grim
       slurp
       satty
-      dunst
     ];
   };
   xdg.portal = {
