@@ -51,7 +51,6 @@
       bind Tab new-window
       bind c kill-pane
 
-
       # Reload config Prefix + r
       bind r source-file ~/.config/tmux/tmux.conf \; display "reloaded"
 
@@ -74,7 +73,6 @@
       sensible
       yank
       resurrect
-      continuum
       {
         plugin = continuum;
         extraConfig = ''
