@@ -5,8 +5,8 @@
     settings = {
       color_theme = "adwaita-dark";
       theme_background = false;
-      truecolore = true;
-      forece_tty = false;
+      truecolor = true;
+      force_tty = false;
       presets = "cpu:1:default,proc:0:default cpu:0:default,mem:0:default,net:0:default cpu:0:block,net:0:tty";
       vim_keys = true;
       rounded_corners = true;

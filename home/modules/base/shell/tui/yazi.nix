@@ -80,7 +80,7 @@
         {
           on = "<C-m>";
           run = ["plugin chmod"];
-          decs = "Chmod on selected file";
+          desc = "Chmod on selected file";
         }
         {
           on = "y";
