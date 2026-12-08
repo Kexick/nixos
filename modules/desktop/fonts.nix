@@ -23,5 +23,7 @@
     ubuntu-sans
     ubuntu-sans-mono
     vista-fonts
+    material-symbols
+    adwaita-fonts
   ];
 }
