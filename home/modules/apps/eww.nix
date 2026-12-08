@@ -17,14 +17,4 @@
     pipewire
     dbus
   ];
-  services.mpd = {
-    enable = true;
-    musicDirectory = "/home/kexick/music";
-    extraConfig = ''
-      audio_output {
-        type "pipewire"
-        name "PipeWire Output"
-      }
-    '';
-  };
 }
