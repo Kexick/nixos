@@ -10,6 +10,28 @@ in {
     options nvidia NVreg_PreserveVideoMemoryAllocations=1 NVreg_TemporaryFilePath=/var/tmp
   '';
   boot.kernelParams = ["pcie_port_pm=off"];
+  environment.etc."nvidia/nvidia-application-profiles-rc.d/50-hyprland.json".text = builtins.toJSON {
+    rules = [
+      {
+        pattern = {
+          feature = "procname";
+          matches = ".Hyprland-wrapped";
+        };
+        profile = "Hyprland VidMem";
+      }
+    ];
+    profiles = [
+      {
+        name = "Hyprland VidMem";
+        settings = [
+          {
+            key = "GLVidHeapReuseRatio";
+            value = 0;
+          }
+        ];
+      }
+    ];
+  };
   hardware = {
     graphics = {
       enable = true;
