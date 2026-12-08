@@ -6,5 +6,6 @@
     ./python.nix
     ./quickshell.nix
     ./packages.nix
+    ./zed-editor.nix
   ];
 }

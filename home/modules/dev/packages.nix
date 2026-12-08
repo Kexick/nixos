@@ -11,7 +11,5 @@
     lua-language-server
     stylua
     luarocks
-    topiary
-    zed-editor-fhs
   ];
 }
