@@ -1,4 +1,8 @@
 {
+  systemd.services.nix-daemon.environment = {
+    https_proxy = "http://127.0.0.1:1084";
+    no_proxy = "cache.nixos.org";
+  };
   nix.settings = {
     cores = 0;
     max-jobs = 4;
@@ -7,6 +11,7 @@
     connect-timeout = 5;
     stalled-download-timeout = 5;
     download-attempts = 3;
+    fallback = true;
 
     trusted-users = ["root"];
 
