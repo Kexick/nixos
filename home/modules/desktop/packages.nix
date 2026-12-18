@@ -1,10 +1,12 @@
 {pkgs, ...}: {
   home.packages = with pkgs; [
-    walker
-    elephant # for walker
     xdg-utils
     libnotify
     playerctl
+    mpc
+    moonlight-qt
+    hydralauncher
+    upterm
 
     libheif.bin
     libheif.out
