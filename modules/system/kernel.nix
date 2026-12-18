@@ -3,7 +3,7 @@
   config,
   ...
 }: {
-  powerManagement.cpuFreqGovernor = "schedutil";
+  powerManagement.cpuFreqGovernor = "performance";
   boot = {
     blacklistedKernelModules = ["k10temp"]; # disable because conflicts with zenpower
     extraModulePackages = with config.boot.kernelPackages; [zenpower];
