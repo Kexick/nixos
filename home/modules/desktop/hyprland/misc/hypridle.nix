@@ -4,6 +4,7 @@
     systemdTarget = "hyprland-session.target";
     settings = {
       general = {
+        inhibit_sleep = 3;
         lock_cmd = "qs ipc call session lock";
         before_sleep_cmd = "loginctl lock-session";
         after_sleep_cmd = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\"}) '";
