@@ -47,11 +47,18 @@ in {
     };
   };
 
-  environment.etc."systemd/system-sleep/nvidia" = {
-    source = pkgs.writeShellScript "nvidia-system-sleep" ''
-      export PATH="${lib.makeBinPath [pkgs.coreutils pkgs.kbd]}:$PATH"
-      exec "${nvidia_x11.out}/lib/systemd/system-sleep/nvidia" "$@"
-    '';
+  environment = {
+    sessionVariables = {
+      LIBVA_DRIVER_NAME = "nvidia";
+      NVD_BACKEND = "direct";
+      MOZ_DISABLE_RDD_SANDBOX = "1";
+    };
+    etc."systemd/system-sleep/nvidia" = {
+      source = pkgs.writeShellScript "nvidia-system-sleep" ''
+        export PATH="${lib.makeBinPath [pkgs.coreutils pkgs.kbd]}:$PATH"
+        exec "${nvidia_x11.out}/lib/systemd/system-sleep/nvidia" "$@"
+      '';
+    };
   };
 
   systemd.services = {
