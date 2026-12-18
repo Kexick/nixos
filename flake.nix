@@ -20,7 +20,7 @@
     # };
     gloview = {
       url = "github:MoonTiwzy/gloview";
-      # inputs.hyprland.follows = "hyprland";
+      inputs.hyprland.follows = "hyprland";
     };
     noshare-cover = {
       url = "github:MoonTiwzy/noshare-cover";
