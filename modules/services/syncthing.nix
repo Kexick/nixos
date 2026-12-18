@@ -41,12 +41,12 @@
       folders = {
         notes = {
           id = "64rya-xhknw";
-          path = "~/obsidian";
+          path = "~/Documents/Obsidian";
           devices = ["phone"];
         };
         music = {
           id = "ogaxr-hkjqo";
-          path = "~/music";
+          path = "~/Music";
           devices = ["phone"];
         };
         Sync = {
