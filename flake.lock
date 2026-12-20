@@ -49,6 +49,26 @@
         "type": "github"
       }
     },
+    "gateu": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797767918,
+        "narHash": "sha256-hJBbSnqpA0BFlWpRhyuPHEiBOb5BoHB6dBKqxaAnJlA=",
+        "owner": "Kexick",
+        "repo": "gateu",
+        "rev": "1ce2b5e052530827df9b0d783aa63c08ac8752cb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Kexick",
+        "repo": "gateu",
+        "type": "github"
+      }
+    },
     "gloview": {
       "inputs": {
         "hyprland": [
@@ -495,6 +515,7 @@
     },
     "root": {
       "inputs": {
+        "gateu": "gateu",
         "gloview": "gloview",
         "home-manager": "home-manager",
         "hyprland": "hyprland",
