@@ -56,6 +56,10 @@ in {
     etc."systemd/system-sleep/nvidia" = {
       source = pkgs.writeShellScript "nvidia-system-sleep" ''
         export PATH="${lib.makeBinPath [pkgs.coreutils pkgs.kbd]}:$PATH"
+        if [ "$1:$2" = "pre:suspend" ]; then
+          sleep 0.3
+          exec "${nvidia_x11.out}/bin/nvidia-sleep.sh" suspend
+        fi
         exec "${nvidia_x11.out}/lib/systemd/system-sleep/nvidia" "$@"
       '';
     };
@@ -65,6 +69,7 @@ in {
     nvidia-suspend = {
       before = ["systemd-suspend-then-hibernate.service"];
       wantedBy = ["systemd-suspend-then-hibernate.service"];
+      serviceConfig.ExecStart = lib.mkForce "${pkgs.coreutils}/bin/true";
     };
 
     nvidia-resume = {
