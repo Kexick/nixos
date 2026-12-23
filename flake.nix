@@ -16,7 +16,7 @@
 
     noshare-cover = {
       url = "github:MoonTiwzy/noshare-cover";
-      # inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs";
       inputs.hyprland.follows = "hyprland";
     };
 
