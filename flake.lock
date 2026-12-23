@@ -69,36 +69,6 @@
         "type": "github"
       }
     },
-    "gloview": {
-      "inputs": {
-        "hyprland": [
-          "hyprland"
-        ],
-        "nixpkgs": [
-          "gloview",
-          "hyprland",
-          "nixpkgs"
-        ],
-        "systems": [
-          "gloview",
-          "hyprland",
-          "systems"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794441212,
-        "narHash": "sha256-q3O3t2zcynuMVmz4dSJ8p/mWmnGHa1/Ngkcfah3b7o8=",
-        "owner": "MoonTiwzy",
-        "repo": "gloview",
-        "rev": "644dcde0f7c901dff6721a7262ccb7804c185274",
-        "type": "github"
-      },
-      "original": {
-        "owner": "MoonTiwzy",
-        "repo": "gloview",
-        "type": "github"
-      }
-    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -454,35 +424,21 @@
         "type": "github"
       }
     },
-    "nixpkgs_2": {
-      "locked": {
-        "lastModified": 1796087880,
-        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "noshare-cover": {
       "inputs": {
         "hyprland": [
           "hyprland"
         ],
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": [
+          "nixpkgs"
+        ]
       },
       "locked": {
-        "lastModified": 1795421190,
-        "narHash": "sha256-8X1soYYFaZxGI81sJQJIPvEjchRKHp4LvDNC9URAtME=",
+        "lastModified": 1797789015,
+        "narHash": "sha256-9xLJLb8XuUUEa9CNs3k8cBOuyA9uyZGO5FeYJH44Stw=",
         "owner": "MoonTiwzy",
         "repo": "noshare-cover",
-        "rev": "bc0e38b831d4b52051e3fa72dea2ba7bf85fd5dc",
+        "rev": "d0f510b1fc4235aaff7fa1190600e6e026cfb743",
         "type": "github"
       },
       "original": {
@@ -516,7 +472,6 @@
     "root": {
       "inputs": {
         "gateu": "gateu",
-        "gloview": "gloview",
         "home-manager": "home-manager",
         "hyprland": "hyprland",
         "nixpkgs": "nixpkgs",

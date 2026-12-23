@@ -14,14 +14,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # gloview = {
-    #   url = "github:fedsfarm/gloview";
-    #   inputs.hyprland.follows = "hyprland";
-    # };
-    gloview = {
-      url = "github:MoonTiwzy/gloview";
-      inputs.hyprland.follows = "hyprland";
-    };
     noshare-cover = {
       url = "github:MoonTiwzy/noshare-cover";
       # inputs.nixpkgs.follows = "nixpkgs";
@@ -32,10 +24,12 @@
       url = "github:Kexick/yazi-plugins";
       flake = false;
     };
+
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
     gateu = {
       url = "github:Kexick/gateu";
       inputs.nixpkgs.follows = "nixpkgs";
