@@ -11,5 +11,6 @@
     nemo
     ayugram-desktop
     wf-recorder
+    (tesseract.override {enableLanguages = ["rus" "eng" "jpn"];})
   ];
 }
