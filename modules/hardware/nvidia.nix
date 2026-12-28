@@ -43,7 +43,18 @@ in {
       videoAcceleration = true;
       modesetting.enable = true;
       powerManagement.enable = true;
-      package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
+      package = config.boot.kernelPackages.nvidiaPackages.legacy_580.overrideAttrs (old: {
+        patches =
+          (old.patches or [])
+          ++ [
+            (pkgs.fetchpatch {
+              url = "https://raw.githubusercontent.com/CachyOS/kernel-patches/8042502219c5f3fd2a39165ce7db1d91397c1004/7.4/misc/nvidia-580xx/0003-Fix-build-on-Linux-7.4.patch";
+              stripLen = 1;
+              extraPrefix = "kernel/";
+              hash = "sha256-T5QX5/IUTwz8jRD+ZwgwfZWo4I3k8U/gSFD4LeCwphk=";
+            })
+          ];
+      });
     };
   };
 
