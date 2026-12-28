@@ -62,31 +62,24 @@ in {
     sessionVariables = {
       LIBVA_DRIVER_NAME = "nvidia";
       NVD_BACKEND = "direct";
-      MOZ_DISABLE_RDD_SANDBOX = "1";
     };
     etc."systemd/system-sleep/nvidia" = {
       source = pkgs.writeShellScript "nvidia-system-sleep" ''
         export PATH="${lib.makeBinPath [pkgs.coreutils pkgs.kbd]}:$PATH"
-        if [ "$1:$2" = "pre:suspend" ]; then
-          sleep 0.3
-          exec "${nvidia_x11.out}/bin/nvidia-sleep.sh" suspend
-        fi
+        case "$1:$2" in
+          pre:suspend | pre:hibernate)
+            sleep 0.3
+            exec "${nvidia_x11.out}/bin/nvidia-sleep.sh" "$2"
+            ;;
+        esac
         exec "${nvidia_x11.out}/lib/systemd/system-sleep/nvidia" "$@"
       '';
     };
   };
 
   systemd.services = {
-    nvidia-suspend = {
-      before = ["systemd-suspend-then-hibernate.service"];
-      wantedBy = ["systemd-suspend-then-hibernate.service"];
-      serviceConfig.ExecStart = lib.mkForce "${pkgs.coreutils}/bin/true";
-    };
-
-    nvidia-resume = {
-      after = ["systemd-suspend-then-hibernate.service"];
-      wantedBy = ["systemd-suspend-then-hibernate.service"];
-    };
+    nvidia-suspend.serviceConfig.ExecStart = lib.mkForce "${pkgs.coreutils}/bin/true";
+    nvidia-hibernate.serviceConfig.ExecStart = lib.mkForce "${pkgs.coreutils}/bin/true";
   };
 
   nixpkgs.config.nvidia.acceptLicense = true;

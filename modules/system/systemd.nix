@@ -3,9 +3,8 @@
     sleep.settings.Sleep = {
       AllowSuspend = "yes";
       AllowHibernation = "yes";
-      AllowSuspendThenHibernate = "yes";
+      AllowSuspendThenHibernate = "no";
       SuspendState = "mem";
-      HibernateDelaySec = "1h";
     };
     oomd.enable = true;
   };
