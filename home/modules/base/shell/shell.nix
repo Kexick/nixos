@@ -1,6 +1,11 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  config,
+  ...
+}: {
   programs.zsh = {
     enable = true;
+    dotDir = config.home.homeDirectory;
     autocd = true;
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
@@ -28,7 +33,7 @@
 
     shellAliases = {
       dot = "git --git-dir=$HOME/.dotfiles --work-tree=$HOME";
-      gc = "sudo nix-collect-garbage -d";
+      gc = "nh clean all --keep 5 --keep-since 7d";
       hfr = "nh home switch -q";
       nfr = "nh os switch -q";
       gens = "sudo nix-env --list-generations -p /nix/var/nix/profiles/system";
