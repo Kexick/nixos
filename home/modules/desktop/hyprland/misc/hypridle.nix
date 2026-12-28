@@ -7,7 +7,7 @@
         inhibit_sleep = 3;
         lock_cmd = "qs ipc call session lock";
         before_sleep_cmd = "loginctl lock-session";
-        after_sleep_cmd = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\"}) '";
+        after_sleep_cmd = "sleep 1; hyprctl dispatch 'hl.dsp.dpms({ action = \"on\"}) '";
       };
       listener = [
         {
