@@ -9,7 +9,7 @@
     http-connections = 50;
     max-substitution-jobs = 20;
     connect-timeout = 5;
-    stalled-download-timeout = 5;
+    stalled-download-timeout = 60;
     download-attempts = 3;
     fallback = true;
 

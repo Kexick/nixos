@@ -2,7 +2,6 @@
   nix.settings = {
     substituters = lib.mkAfter [
       "https://mirror.yandex.ru/nixos"
-      "https://cache.nixos.org/"
       "https://hyprland.cachix.org"
       "https://nix-community.cachix.org"
     ];
