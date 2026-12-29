@@ -5,7 +5,6 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      jack.enable = true;
       wireplumber.enable = true;
       wireplumber.extraConfig = {
       };
@@ -16,7 +15,6 @@
           	default.clock.min-quantum = 32
           	default.clock.quantum     = 100
           	default.clock.max-quantum = 2048
-
           	}
         '')
       ];
