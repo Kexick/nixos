@@ -1,3 +1,0 @@
-{moduleLib, ...}: {
-  imports = moduleLib.importNixModules ./.;
-}
