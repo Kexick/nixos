@@ -4,6 +4,7 @@
       Description = "Quickshell";
       PartOf = ["hyprland-session.target"];
       After = ["hyprland-session.target"];
+      Conflicts = ["atoll.service"];
     };
     Service = {
       ExecStart = "${config.home.profileDirectory}/bin/qs";
@@ -12,6 +13,5 @@
       RestartSec = 1;
       RestartPreventExitStatus = 255;
     };
-    Install.WantedBy = ["hyprland-session.target"];
   };
 }

@@ -33,6 +33,27 @@
         "type": "github"
       }
     },
+    "atoll": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798611437,
+        "narHash": "sha256-t382JJcd/2t8QNG2DawrTFDpcDyM6w4iFVaIoLgaZIY=",
+        "ref": "main",
+        "rev": "388cdef16ac431b7b19d086468dc3619fae1b6ad",
+        "revCount": 1293,
+        "type": "git",
+        "url": "file:///home/kexick/Projects/atoll"
+      },
+      "original": {
+        "ref": "main",
+        "type": "git",
+        "url": "file:///home/kexick/Projects/atoll"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -410,11 +431,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1798263493,
-        "narHash": "sha256-Xzd94Vb2UCVgPn2bCJ3LAsga+oRiIb8/d8sUdNqcZNY=",
+        "lastModified": 1798613536,
+        "narHash": "sha256-rI7bDbY2rfK1YowuoHYtnbwXe7WD2nwa+HBCUgoArbw=",
         "owner": "NixOs",
         "repo": "nixpkgs",
-        "rev": "dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0",
+        "rev": "c844c734907996d0ba3628f9b4815934b41e6248",
         "type": "github"
       },
       "original": {
@@ -471,6 +492,7 @@
     },
     "root": {
       "inputs": {
+        "atoll": "atoll",
         "gateu": "gateu",
         "home-manager": "home-manager",
         "hyprland": "hyprland",

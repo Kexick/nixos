@@ -34,6 +34,11 @@
       url = "github:Kexick/gateu";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    atoll = {
+      url = "git+file:///home/kexick/Projects/atoll?ref=main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs @ {
