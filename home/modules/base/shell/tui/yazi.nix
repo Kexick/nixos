@@ -7,7 +7,6 @@
     gvfs
     glib
     ouch
-    trash-cli
     lazygit
     mediainfo
     ffmpeg
@@ -44,10 +43,6 @@
             fps = "18";
           };
         };
-      };
-      restore = {
-        package = pkgs.yaziPlugins.restore;
-        setup = true;
       };
       bookmarks = {
         package = inputs.yazi-plugins + "/bookmarks.yazi";
@@ -106,16 +101,6 @@
           on = ["c" "i"];
           run = "plugin image-convert";
           desc = "Convert image";
-        }
-        {
-          on = ["u"];
-          run = "plugin restore";
-          desc = "Restore last deleted files/folders";
-        }
-        {
-          on = ["U"];
-          run = "plugin restore -- --interactive";
-          desc = "Restore deleted files/folders (Interactive)";
         }
         {
           on = ["C"];
