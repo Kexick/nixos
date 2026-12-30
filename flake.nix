@@ -69,6 +69,7 @@
   in {
     nixosConfigurations = lib.genAttrs ["desktop"] mkHost;
 
+    checks.${system}.home = inputs.self.homeConfigurations.kexick.activationPackage;
     homeConfigurations.kexick = home-manager.lib.homeManagerConfiguration {
       pkgs = import nixpkgs {
         inherit system;
