@@ -74,6 +74,7 @@
     prune.keep = prune;
 
     startAt = schedule;
+    persistentTimer = true;
 
     preHook = ''
       ${lib.optionalString localRepo ''
