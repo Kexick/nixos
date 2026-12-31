@@ -1,4 +1,10 @@
-{
+{...}: let
+  subvol = name: extraOptions: {
+    device = "/dev/disk/by-uuid/f3bc4a81-97e1-4615-90a5-441ca5b15bba";
+    fsType = "btrfs";
+    options = ["subvol=${name}" "noatime"] ++ extraOptions;
+  };
+in {
   fileSystems = {
     "/mnt/hdd0" = {
       device = "/dev/disk/by-uuid/ee10421e-66bd-44d3-852b-7d38a6a5911a";
@@ -12,41 +18,13 @@
       options = ["commit=60" "noatime" "nofail" "noauto" "x-systemd.automount" "x-systemd.device-timeout=1s" "x-systemd.idle-timeout=10min"];
     };
 
-    "/" = {
-      device = "/dev/disk/by-uuid/f3bc4a81-97e1-4615-90a5-441ca5b15bba";
-      fsType = "btrfs";
-      options = ["subvol=@" "noatime" "compress=zstd:3" "discard=async"];
-    };
+    "/" = subvol "@" ["compress=zstd:6" "discard=async"];
 
-    "/home" = {
-      device = "/dev/disk/by-uuid/f3bc4a81-97e1-4615-90a5-441ca5b15bba";
-      fsType = "btrfs";
-      options = ["subvol=@home" "noatime" "compress=zstd:3" "discard=async"];
-    };
-
-    "/nix" = {
-      device = "/dev/disk/by-uuid/f3bc4a81-97e1-4615-90a5-441ca5b15bba";
-      fsType = "btrfs";
-      options = ["subvol=@nix" "noatime" "compress=zstd:5" "discard=async"];
-    };
-
-    "/var/log" = {
-      device = "/dev/disk/by-uuid/f3bc4a81-97e1-4615-90a5-441ca5b15bba";
-      fsType = "btrfs";
-      options = ["subvol=@log" "noatime" "compress=zstd:6" "discard=async"];
-    };
-
-    "/games" = {
-      device = "/dev/disk/by-uuid/f3bc4a81-97e1-4615-90a5-441ca5b15bba";
-      fsType = "btrfs";
-      options = ["subvol=@games" "noatime" "compress=zstd:6" "discard=async"];
-    };
-
-    "/games/prefix" = {
-      device = "/dev/disk/by-uuid/f3bc4a81-97e1-4615-90a5-441ca5b15bba";
-      fsType = "btrfs";
-      options = ["subvol=@games/prefix" "noatime" "autodefrag" "compress=zstd:3" "discard=async"];
-    };
+    "/home" = subvol "@home" [];
+    "/nix" = subvol "@nix" [];
+    "/var/log" = subvol "@log" [];
+    "/games" = subvol "@games" [];
+    "/games/prefix" = subvol "@games/prefix" [];
   };
 
   swapDevices = [
