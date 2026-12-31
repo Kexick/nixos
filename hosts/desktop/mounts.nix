@@ -40,4 +40,10 @@ in {
   # 	fsType = "ntfs3";
   # 	options = [ "uid=1000" "gid=100" "umask=022" "noatime" ];
   # 	};
+
+  services.btrfs.autoScrub = {
+    enable = true;
+    interval = "monthly";
+    fileSystems = ["/"];
+  };
 }
