@@ -1,7 +1,5 @@
 {
   pkgs,
-  inputs,
-  config,
   lib,
   ...
 }: let
@@ -16,7 +14,7 @@ in {
     systemd-boot.enable = false;
     efi.canTouchEfiVariables = true;
     efi.efiSysMountPoint = "/boot";
-    timeout = 3;
+    timeout = 1;
     grub = {
       splashImage = null;
       backgroundColor = "#000000";
@@ -26,10 +24,13 @@ in {
       efiSupport = true;
       useOSProber = true;
       theme = evangelion + "/themes/ramiel/1440p";
+      configurationLimit = 10;
     };
   };
 
   boot = {
+    consoleLogLevel = 0;
+    kernelModules = lib.genAttrs ["nvidia" "nvidia_modeset" "nvidia_drm"] (_: lib.mkForce false); # loaded by nvidia-load, so the boot does not wait for them
     kernelParams = [
       "quiet"
       "splash"
@@ -40,21 +41,15 @@ in {
       "vt.global_cursor_default=0"
       "nvidia_drm.modeset=1"
       "nvidia_drm.fbdev=1"
+      "libahci.ignore_sss=1" # probe SATA ports in parallel
+      "plymouth.use-simpledrm"
+      "video=DP-1:2560x1440@200"
     ];
 
     initrd = {
       supportedFilesystems = ["btrfs"];
-      kernelModules = [
-        "tun"
-        "xhci_pci"
-        "ehci_pci"
-        "uhci_hcd"
-        "usb_storage"
-        "nvidia"
-        "nvidia_modeset"
-        "nvidia_uvm"
-        "nvidia_drm"
-      ];
+      includeDefaultModules = false; # small initrd: add a driver here if the root disk changes
+      availableKernelModules = ["nvme" "xhci_pci" "usbhid" "hid_generic"];
     };
 
     tmp = {
@@ -64,8 +59,19 @@ in {
     plymouth = {
       enable = true;
       theme = "spinner";
-      showDelay = 3;
+      showDelay = 0;
       themePackages = with pkgs; [nixos-bgrt-plymouth];
+    };
+  };
+
+  # loads nvidia in parallel with the boot, GateU waits for it
+  systemd.services.nvidia-load = {
+    wantedBy = ["sysinit.target"];
+    unitConfig.DefaultDependencies = false;
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = "${pkgs.kmod}/bin/modprobe -a nvidia nvidia_modeset nvidia_drm";
     };
   };
 }

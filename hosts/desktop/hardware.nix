@@ -9,7 +9,6 @@
   ];
 
   boot = {
-    initrd.availableKernelModules = ["xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod"];
     initrd.kernelModules = ["ntsync"];
     kernelModules = ["kvm-amd"];
     extraModulePackages = [];
@@ -18,7 +17,7 @@
   fileSystems."/boot" = {
     device = "/dev/disk/by-uuid/A8BD-3FF6";
     fsType = "vfat";
-    options = ["fmask=0077" "dmask=0077"];
+    options = ["fmask=0077" "dmask=0077" "nofail"]; # nofail: do not wait for /boot
   };
 
   networking.useDHCP = lib.mkDefault true;
