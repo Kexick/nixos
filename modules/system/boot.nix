@@ -1,6 +1,7 @@
 {
   pkgs,
   lib,
+  inputs,
   ...
 }: let
   evangelion = pkgs.fetchFromGitHub {
@@ -58,9 +59,16 @@ in {
 
     plymouth = {
       enable = true;
-      theme = "spinner";
+      theme = "runner";
       showDelay = 0;
-      themePackages = with pkgs; [nixos-bgrt-plymouth];
+      themePackages = [
+        (pkgs.runCommand "plymouth-theme-runner" {} ''
+          dir=$out/share/plymouth/themes/runner
+          mkdir -p $dir
+          install -m644 ${inputs.self + "/assets/plymouth/runner"}/* $dir
+          substituteInPlace $dir/runner.plymouth --replace-fail @out@ $out
+        '')
+      ];
     };
   };
 

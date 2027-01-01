@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Runner
+Description=Runs along the bottom of the screen
+ModuleName=script
+
+[script]
+ImageDir=@out@/share/plymouth/themes/runner
+ScriptFile=@out@/share/plymouth/themes/runner/runner.script
