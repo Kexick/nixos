@@ -40,11 +40,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798811192,
-        "narHash": "sha256-21iH98YSgIRCO0aDjCY3f+WQQ2wY3u3agUXOzUpqOMM=",
+        "lastModified": 1798818698,
+        "narHash": "sha256-Eo3vnH+a+bsPhVrJS9AWncqaemymNm5Fly4MfEkJfBU=",
         "ref": "main",
-        "rev": "82c8c0fa556f06b9f4631e0fdd8e90ef68c6e419",
-        "revCount": 1302,
+        "rev": "64098b7954e23e9f41e558288ffa1095e8d62de4",
+        "revCount": 1306,
         "type": "git",
         "url": "file:///home/kexick/Projects/atoll"
       },
