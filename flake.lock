@@ -40,11 +40,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798742864,
-        "narHash": "sha256-YiPyy/OPxtWD2rVIf4Ja3u0baq5sPRalgWeISaivJDk=",
+        "lastModified": 1798811192,
+        "narHash": "sha256-21iH98YSgIRCO0aDjCY3f+WQQ2wY3u3agUXOzUpqOMM=",
         "ref": "main",
-        "rev": "d98f4dfaa606203a56a519dc27a420bfd1a95e40",
-        "revCount": 1298,
+        "rev": "82c8c0fa556f06b9f4631e0fdd8e90ef68c6e419",
+        "revCount": 1302,
         "type": "git",
         "url": "file:///home/kexick/Projects/atoll"
       },
@@ -72,20 +72,24 @@
     },
     "gateu": {
       "inputs": {
+        "atoll": [
+          "atoll"
+        ],
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1797767918,
-        "narHash": "sha256-hJBbSnqpA0BFlWpRhyuPHEiBOb5BoHB6dBKqxaAnJlA=",
+        "lastModified": 1798801313,
+        "narHash": "sha256-r267tCUIzpzzBUuMZGZJl+8GdwfYfHPPOLuVnDv1sjE=",
         "owner": "Kexick",
         "repo": "gateu",
-        "rev": "1ce2b5e052530827df9b0d783aa63c08ac8752cb",
+        "rev": "34d01de10539f52d9914eca301435a0e45deed00",
         "type": "github"
       },
       "original": {
         "owner": "Kexick",
+        "ref": "atoll",
         "repo": "gateu",
         "type": "github"
       }

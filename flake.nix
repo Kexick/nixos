@@ -31,8 +31,9 @@
     };
 
     gateu = {
-      url = "github:Kexick/gateu";
+      url = "github:Kexick/gateu/atoll";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.atoll.follows = "atoll";
     };
 
     atoll = {
